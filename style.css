@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f9f9f9;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Header стили */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    background-color: #f0f0f0;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+    color: black;
+}
+
+header h2 {
+    font-size: 18px;
+    font-weight: normal;
+    margin: 0;
+    color: black;
+}
+
+header input {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    width: 200px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 14px;
+}
+
+header input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+main {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    gap: 20px;
+}
+
+.left-side {
+    width: 5%;
+    min-height: calc(100vh - 140px);
+    background-color: #2e2e2e;
+    position: relative;
+    border-right: 5px solid #bbd54a;
+}
+
+.right-side {
+    width: 95%;
+    padding: 30px;
+}
+
+.right-side h3 {
+    font-size: 40px;
+    margin-top: 70px;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: left;
+}
+
+/* Categories buttons */
+.categories-buttons {
+    display: flex;
+    justify-content: left;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.cat-btn {
+    padding: 10px 20px;
+    background-color: white;
+    border: 2px solid #6f4e37;
+    border-radius: 25px;
+    color: #6f4e37;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cat-btn:hover {
+    background-color: #6f4e37;
+    color: white;
+}
+
+.cat-btn.active {
+    background-color: #6f4e37;
+    color: white;
+}
+
+/* Cards grid */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* Обновленные стили для карточек и эффектов */
+.card_item {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 320px;
+}
+
+.card_item img {
+    width: 100%;
+    height: 260px; /* Хорошо сбалансированная высота */
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    transition: transform 0.5s ease;
+}
+
+.card_item:hover img {
+    transform: scale(1.06);
+}
+
+.drink-name {
+    font-size: 22px;
+    font-weight: 600;
+    color: #222;
+    text-align: right;
+    margin-bottom: 8px;
+    padding-right: 8px;
+}
+
+.price {
+    font-size: 19px;
+    color: #666;
+    text-align: right;
+    padding-right: 8px;
+    margin-bottom: 10px;
+}
+
+.add-to-cart {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    width: 50px;
+    height: 50px;
+    background-color: #6f4e37;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+/* Добавляем обертку для картинки, чтобы сохранить скругленные углы при зуме */
+.card_image_container {
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    overflow: hidden; /* Обрезаем увеличенную картинку, чтобы она не выходила за границы */
+    margin-bottom: 20px;
+}
+
+.card_image_container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    border-radius: 0; /* Убираем скругление у img, так как оно есть у контейнера */
+}
+
+
+/* Кнопка добавления в корзину */
+
+
+.add-to-cart:hover {
+    background-color: #8b5e3c;
+    transform: scale(1.1);
+}
+
+/* Footer стили */
+footer {
+    background-color: #191919;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: auto;
+    width: 100%;
+}
+
+footer h4 {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 1200px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    header input {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .categories-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cat-btn {
+        width: 80%;
+    }
+    
+    main {
+        flex-direction: column;
+    }
+    
+    .left-side {
+        width: 100%;
+        min-height: 10px;
+        height: 10px;
+    }
+    
+    .green-line {
+        width: 100%;
+        height: 5px;
+    }
+    
+    .right-side {
+        width: 100%;
+    }
+}
